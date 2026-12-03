@@ -5,10 +5,8 @@
 // Shot states freeze the clock, so the same seed always draws the same frame.
 
 import { CONFIG } from './config.js';
-import { makeRng, weightedPick } from './random.js';
-import { LETTER_WEIGHTS } from './config.js';
 
-function placeLetters(game, rng, specs) {
+function placeLetters(game, specs) {
   // specs: [letter, lane, y, golden?]. Positions are fixed, so the frame is
   // identical every time a shot is taken.
   game.rain.clear();
@@ -20,11 +18,10 @@ function placeLetters(game, rng, specs) {
       wobble: 0,
     });
   }
-  void rng;
+
 }
 
 export function stageShot(game, kind, seed) {
-  const rng = makeRng(seed);
   game.todayLabel = '2026-12-03';
   if (kind === 'menu') {
     game.state = 'menu';
@@ -60,7 +57,7 @@ export function stageShot(game, kind, seed) {
       { letter: 'U', golden: true, id: 4 },
       { letter: 'D', golden: false, id: 5 },
     ];
-    placeLetters(game, rng, [
+    placeLetters(game, [
       ['R', 0, 150, false], ['A', 1, 240, false], ['I', 2, 120, false],
       ['N', 3, 300, false], ['S', 4, 180, false], ['T', 5, 260, false],
       ['E', 6, 140, true], ['W', 7, 210, false], ['O', 1, 420, false],
@@ -105,7 +102,7 @@ export function stageShot(game, kind, seed) {
       { letter: 'R', golden: true, id: 4 },
     ];
     game.hint = { word: 'STORM', until: game.now + 6000 };
-    placeLetters(game, rng, [
+    placeLetters(game, [
       ['S', 0, 160, false], ['T', 1, 230, false], ['O', 2, 130, false],
       ['R', 3, 290, false], ['M', 4, 190, false], ['G', 5, 250, false],
       ['Q', 6, 150, true], ['U', 7, 220, false], ['I', 1, 430, false],
@@ -149,5 +146,3 @@ export function stageShot(game, kind, seed) {
   game.state = 'menu';
   game.menuMode = 'classic';
 }
-
-export { weightedPick, LETTER_WEIGHTS };
